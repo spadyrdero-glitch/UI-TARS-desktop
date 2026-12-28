@@ -1,3 +1,4 @@
+
 /**
  * Copyright (c) 2025 Bytedance, Inc. and its affiliates.
  * SPDX-License-Identifier: Apache-2.0
@@ -29,6 +30,7 @@ export default defineConfig({
         entry: './src/main/main.ts',
       },
       rollupOptions: {
+        external: [/^js-yaml/],
         output: {
           manualChunks(id): string | void {
             // IMPORTANT: can't change the name of the chunk, avoid private key leak
