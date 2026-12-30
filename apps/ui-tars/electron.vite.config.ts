@@ -47,11 +47,13 @@ export default defineConfig({
         protectedStrings: [process.env.UI_TARS_APP_PRIVATE_KEY_BASE64!],
       }),
       tsconfigPaths(),
-           externalizeDepsPlugin({
+              externalizeDepsPlugin({
         include: [
           ...getExternalPkgs(),
           'electron-debug',
           'keyboardevent-from-electron-accelerator',
+          'ajv',
+          'ajv-formats',
         ],
       }),
       {
